@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진영로 맛집지도 · 우리동네 맛집</title>
+<meta name="description" content="김해시 진영읍 진영로의 음식점·카페 120곳을 지도로 모았어요.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">진영미식</a>
+    <a href="#best">후기 순위</a>
+    <a href="#road">상황별 추천</a>
+    <a href="#map">지도</a>
+    <a href="#live">별점·후기</a>
+  </div>
+</nav>
+
+<div class="notice">진영로의 음식점·카페 120곳을 모았어요. <a href="#map">지도에서 보기 ›</a></div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <h1 class="hero-title">맛집</h1>
+    <div class="hero-pin" aria-hidden="true">
+      <div class="pin-drop"><div class="pin-float"><svg viewBox="30 10 140 180"><path fill-rule="evenodd" d="M100 190C60 145 30 115 30 80a70 70 0 01140 0c0 35-30 65-70 110zM100 54a26 26 0 100 52 26 26 0 000-52z"/></svg></div></div>
+      <span class="shadow"></span>
+    </div>
+    <div class="hero-copy">
+      <p>오늘 반할<br>진영의 한 끼 찾기.</p>
+      <a href="#cat=전체">가게 모두 보기</a>
+      <a href="#map">지도 펼치기</a>
+    </div>
+  </div>
+  <div class="tiles" id="tiles" aria-label="음식 종류"></div>
+</header>
+
+<section class="catview" id="catview" hidden>
+  <div class="wrap">
+    <a class="back" href="#top">‹ 처음으로</a>
+    <h2 id="catTitle" tabindex="-1"></h2>
+    <div class="chips" id="catChips"></div>
+    <div class="shop-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<main>
+  <section class="best" id="best">
+    <div class="wrap reveal">
+      <h2>후기가 증명하는 곳. <span>진영로에서 골랐어요.</span></h2>
+    </div>
+    <div class="cards reveal" id="cards"></div>
+    <div class="wrap arrows">
+      <button type="button" id="prev" aria-label="이전 가게">‹</button>
+      <button type="button" id="next" aria-label="다음 가게">›</button>
+    </div>
+  </section>
+
+  <section class="road" id="road">
+    <div class="road-stick">
+      <h2>오늘 상황에<br>딱 맞는 곳.</h2>
+      <p>스크롤을 내리면 상황별 추천이 넘어가요. 가게를 누르면 자세히 보여요.</p>
+      <div class="road-view"><ol class="road-track" id="track"></ol></div>
+    </div>
+  </section>
+
+  <section class="map-section" id="map">
+    <div class="wrap">
+      <h2 class="reveal">지도에서 만나요. <span>핀이나 이름을 눌러 보세요.</span></h2>
+      <div class="chips" id="chips"></div>
+      <input type="search" id="search" placeholder="가게 이름 검색" aria-label="가게 이름 검색">
+      <div class="map-grid reveal">
+        <ul class="list" id="list"></ul>
+        <div id="leaflet" aria-label="진영로 맛집 지도"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="live" id="live">
+    <div class="wrap reveal">
+      <h2>지금 진영의 별점. <span>실제 평가 수가 흘러가요.</span></h2>
+      <p>카드를 누르면 카카오맵에서 손님이 직접 쓴 후기와 사진을 볼 수 있어요.</p>
+    </div>
+    <div class="marquee"><div class="run" id="run1"></div></div>
+    <div class="marquee"><div class="run back-run" id="run2"></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>가게 정보 출처: 카카오맵 검색 결과, 2026년 12월 17일 확인. 별점과 후기 수는 바뀔 수 있어요.</p>
+    <p>'후기'는 별점 평가 수와 블로그 리뷰 수를 더한 값이에요. 블로그 리뷰에는 광고 글이 섞일 수 있어요.</p>
+    <p>영업시간·메뉴·가격·주차는 확인 필요. 방문 전에 가게에 확인해 주세요. 검색 결과에 없는 가게는 빠졌을 수 있어요.</p>
+  </div>
+  <div class="wrap credits">
+    <p>사진은 음식 종류를 보여주는 <b>예시 사진</b>이며 해당 가게의 음식이 아니에요. 출처(Wikimedia Commons, 화면에 맞춰 잘라 보여줘요):
+    <a href="https://commons.wikimedia.org/wiki/File:Warm_cup_of_coffee_on_a_table_at_a_cafe.jpg" target="_blank" rel="noopener">커피: Shixart1985, CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_240206.jpg" target="_blank" rel="noopener">치킨: Startandstar, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Tonkatsu_mit_asiatischem_Krautsalat,_Reis_und_Tonkatsusauce.jpg" target="_blank" rel="noopener">돈까스: HighSpirits74, CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Galbi-gui_1.jpg" target="_blank" rel="noopener">고기: 김태경, CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Dotori-guksu.jpg" target="_blank" rel="noopener">국수: hannaone, CC BY-SA 3.0</a></p>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-labelledby="dName" hidden>
+  <button type="button" class="drawer-close" id="dClose" aria-label="닫기">×</button>
+  <div id="dBody"></div>
+</aside>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+<script src="가게자료.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
