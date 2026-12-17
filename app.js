@@ -63,6 +63,20 @@
     $('chips').append(chip);
   });
 
+  // 음식 종류 줄 넘기기
+  const tiles = $('tiles');
+  const tileArrows = () => {
+    $('tPrev').hidden = tiles.scrollLeft < 5;
+    $('tNext').hidden = tiles.scrollLeft + tiles.clientWidth > tiles.scrollWidth - 5;
+  };
+  const slide = dir => tiles.scrollBy({ left: dir * tiles.clientWidth * .7, behavior });
+  $('tPrev').onclick = () => slide(-1);
+  $('tNext').onclick = () => slide(1);
+  tiles.addEventListener('scroll', tileArrows, { passive: true });
+  addEventListener('resize', tileArrows);
+  addEventListener('hashchange', () => requestAnimationFrame(tileArrows));
+  tileArrows();
+
   shops.slice(0, 10).forEach((s, i) => {
     const card = document.createElement('button');
     card.type = 'button';

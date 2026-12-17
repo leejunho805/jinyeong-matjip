@@ -36,7 +36,11 @@
       <a href="#map">지도 펼치기</a>
     </div>
   </div>
-  <div class="tiles" id="tiles" aria-label="음식 종류"></div>
+  <div class="tile-wrap">
+    <button type="button" class="tile-arrow left" id="tPrev" aria-label="이전 음식 종류">‹</button>
+    <div class="tiles" id="tiles" aria-label="음식 종류"></div>
+    <button type="button" class="tile-arrow right" id="tNext" aria-label="다음 음식 종류">›</button>
+  </div>
 </header>
 
 <section class="catview" id="catview" hidden>
